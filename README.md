@@ -14,7 +14,7 @@ npm run build
 
 将新的 `app.js` 和 `index.html` 与你的更改一起提交。
 
-要在本地运行，请在此文件夹中启动一个 Web 服务器，例如 `npx serve` 或 `python3 -m http.server`。直接从磁盘打开 `index.html 无法运行。
+要在本地运行，请在此文件夹中启动一个 Web 服务器，例如 `npx serve` 或 `python3 -m http.server`。直接从磁盘打开 `index.html` 无法运行。
 
 | 文件 | 内容 |
 | --- | --- |

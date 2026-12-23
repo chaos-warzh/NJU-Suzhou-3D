@@ -1,18 +1,18 @@
 # 南京大学苏州校区 3D
 
-一个可在浏览器中探索的 3D 校园，使用 three.js 构建。可以步行、骑行或操控无人机飞行，跟随三个初始任务，激活传送点并拍照。界面提供中英文两种语言。
+一个可在浏览器中探索的 3D 校园，使用 `three.js` 构建。可以步行、骑行或操控无人机飞行，跟随三个初始任务，激活传送点并拍照。界面提供中英文两种语言。
 
 非官方项目，与南京大学无关。
 
 ## 修改代码
-编辑源代码模块，而不是 app.js。然后运行：
+编辑源代码模块，而不是 `app.js`。然后运行：
 
 ```
 npm install
 npm run build
 ```
 
-将新的 app.js 和 index.html 与你的更改一起提交。
+将新的 `app.js` 和 `index.html` 与你的更改一起提交。
 
 要在本地运行，请在此文件夹中启动一个 Web 服务器，例如 `npx serve` 或 `python3 -m http.server`。直接从磁盘打开 `index.html 无法运行。
 
@@ -28,12 +28,12 @@ npm run build
 
 ## 致谢
 
-见 CREDITS.txt。请将该文件保留在仓库中：学生模型的许可证要求包含其声明。
+见 `CREDITS.txt`。请将该文件保留在仓库中：学生模型的许可证要求包含其声明。
 
 
 # Nanjing University Suzhou Campus in 3D
 
-An explorable 3D campus for the browser, built with three.js. Walk, cycle or fly a drone, follow three starting quests, activate teleport points and take photos. Interface in Chinese and English.
+An explorable 3D campus for the browser, built with `three.js`. Walk, cycle or fly a drone, follow three starting quests, activate teleport points and take photos. Interface in Chinese and English.
 
 Unofficial project, not affiliated with Nanjing University.
 

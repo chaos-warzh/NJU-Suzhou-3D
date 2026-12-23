@@ -42,7 +42,7 @@ export function makeSky(scene,renderer){
     scene.fog.color.copy(S.hor).lerp(S.zen,.22);scene.fog.density=lerp(.00036,.0011,oc);scene.environmentIntensity=lerp(.55,.8,n);dirty=true}
   function update(now,cam,f,rad){dome.position.copy(cam.position);
     if(dirty&&now-last>.18){dirty=false;last=now;const o=pm.fromScene(envS,0,.1,100);if(rt)rt.dispose();rt=o;scene.environment=o.texture;renderer.setRenderTarget(srt);renderer.render(sS,sC);renderer.setRenderTarget(null)}
-    const sh=sun.shadow,c=sh.camera;if(Math.abs(c.right-rad)>rad*.08){c.left=c.bottom=-rad;c.right=c.top=rad;c.near=10;c.far=1500;c.updateProjectionMatrix()}
+    const sh=sun.shadow,c=sh.camera;if(Math.abs(c.right-rad)>rad*.08){c.left=c.bottom=-rad;c.right=c.top=rad;c.near=10;c.far=1500;c.updateProjectionMatrix();const k=Math.max(1,rad/75)*2048/sh.mapSize.x;sh.bias=-.00006*k;sh.normalBias=.1*k}
     const tx=c.right*2/sh.mapSize.x,t=f.clone(),L=U.sun.value,r=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),L).normalize(),up=new THREE.Vector3().crossVectors(L,r);
     const x=Math.round(t.dot(r)/tx)*tx,y=Math.round(t.dot(up)/tx)*tx,z=t.dot(L);t.set(0,0,0).addScaledVector(r,x).addScaledVector(up,y).addScaledVector(L,z);sun.target.position.copy(t);sun.position.copy(t).addScaledVector(L,700);U.shC.value.copy(t);U.shR.value=c.right}
   return{set,update,sun,mat}}

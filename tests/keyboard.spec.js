@@ -47,16 +47,24 @@ test('browser shortcuts are not game keys', async ({ campus, page }) => {
       await page.keyboard.down(modifier);
       await page.keyboard.press(key);
       await page.keyboard.up(modifier);
+      // checked after every key, because a second key could undo what the first one did
+      expect(await campus.mode(), `${modifier}+${key}`).toBe('walk');
+      await expect(page.locator('body'), `${modifier}+${key}`).not.toHaveClass(/photo|mapon/);
     }
   }
-  expect(await campus.mode()).toBe('walk');
-  await expect(page.locator('body')).not.toHaveClass(/photo|mapon/);
 });
 
-test('a key whose keyup is lost while Cmd is held does not stick (macOS)', async ({ campus, page }) => {
-  await page.keyboard.down('w');
+// macOS sends no keyup for a key that is released while Cmd is held
+test('Cmd+S without a keyup does not start walking', async ({ campus, page }) => {
   await page.keyboard.down('Meta');
   await page.keyboard.down('s');
+  await page.keyboard.up('Meta');
+  expect(await campus.walkedInOneSecond()).toBeLessThan(0.05);
+});
+
+test('W stops when its keyup is lost while Cmd is held', async ({ campus, page }) => {
+  await page.keyboard.down('w');
+  await page.keyboard.down('Meta');
   await page.keyboard.up('Meta');
   expect(await campus.walkedInOneSecond()).toBeLessThan(0.05);
 });

@@ -39,6 +39,23 @@ test('settings change the campus and are saved', async ({ campus, page }) => {
   expect(await campus.saved()).toMatchObject({ pickS: 'summer', hour: 20, q: 1 });
 });
 
+test('no settings button is covered, whatever the window width', async ({ campus, page }) => {
+  await campus.enter();
+  await page.locator('#st').click();
+  for (const width of [1440, 1280, 1100, 900, 800, 400]) {
+    await page.setViewportSize({ width, height: 800 });
+    const covered = await page.evaluate(() => {
+      const isCovered = (button) => {
+        button.scrollIntoView({ block: 'nearest' });
+        const { x, y, width, height } = button.getBoundingClientRect();
+        return !button.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+      };
+      return [...document.querySelectorAll('#set button')].filter(isCovered).map((b) => b.textContent);
+    });
+    expect(covered, `window ${width} px wide`).toEqual([]);
+  }
+});
+
 test('dragging turns the view', async ({ campus, page }) => {
   await campus.enter();
   const yaw = () => page.evaluate(() => __game.view().yaw);

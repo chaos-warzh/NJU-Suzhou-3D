@@ -14,6 +14,16 @@ npm run build
 
 将新的 `app.js` 和 `index.html` 与你的更改一起提交。
 
+提交前请运行：
+
+```
+npm run format
+npx playwright install chromium   # 仅首次需要
+npm test
+```
+
+测试会在 Chromium 中打开真实页面。GitHub 会对每个 pull request 运行同样的检查，并确认 `app.js` 与源代码一致。
+
 要在本地运行，请在此文件夹中启动一个 Web 服务器，例如 `npx serve` 或 `python3 -m http.server`。直接从磁盘打开 `index.html` 无法运行。
 
 | 文件 | 内容 |
@@ -47,6 +57,16 @@ npm run build
 ```
 
 Commit the new `app.js` and `index.html` together with your changes.
+
+Before you commit, run:
+
+```
+npm run format
+npx playwright install chromium   # first time only
+npm test
+```
+
+The tests open the real page in Chromium. GitHub runs the same checks on every pull request, and also checks that `app.js` matches the source.
 
 To run it locally, start a web server in this folder, for example `npx serve` or `python3 -m http.server`. Opening `index.html` directly from disk does not work.
 

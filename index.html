@@ -86,7 +86,7 @@ npm install, then npm run build -->
 <script>{
 const b=document.getElementById('go'),zh=(()=>{try{const l=JSON.parse(localStorage.getItem('njusz')||'{}').lang;return l?l=='zh':/^zh/i.test(navigator.language||'')}catch{return/^zh/i.test(navigator.language||'')}})(),say=t=>{b.textContent=t},bad=m=>{if(!document.body.dataset.ready){b.disabled=true;say(m)}};
 addEventListener('error',e=>e.message&&bad('Could not start: '+e.message.slice(0,60)));
-const run=async()=>{const r=await fetch('app.js');if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;say((zh?'正在下载 ':'Downloading ')+Math.min(99,Math.round(n/923759*100))+'%')}
+const run=async()=>{const r=await fetch('app.js');if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;say((zh?'正在下载 ':'Downloading ')+Math.min(99,Math.round(n/923883*100))+'%')}
 say(zh?'正在启动…':'Starting…');const x=document.createElement('script');x.type='module';x.textContent=await new Blob(parts).text();document.body.append(x)};
 run().catch(()=>{const x=document.createElement('script');x.type='module';x.src='app.js';x.onerror=()=>bad('Download failed. Please reload');document.body.append(x)});
 }</script>

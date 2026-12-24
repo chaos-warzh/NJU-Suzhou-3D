@@ -21,6 +21,9 @@ SOFTWARE.
 This license applies to the project's original code. Third-party assets and
 data retain their own licenses; see THIRD_PARTY.md.
 
+(The notice above is copied from gulou. THIRD_PARTY.md is a file of that project:
+github.com/wang-jiahao/gulou/blob/HEAD/THIRD_PARTY.md)
+
 Surface photographs (brick, grass, bark, stone .webp): Poly Haven, CC0. asphalt.webp: from wang-jiahao/gulou (MIT).
 three.js r180: MIT License, Copyright (c) three.js authors.
 Campus layout: traced from Nanjing University's 2024 campus plan. Unofficial; not affiliated with the university.

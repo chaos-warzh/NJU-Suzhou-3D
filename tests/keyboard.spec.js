@@ -71,7 +71,7 @@ test('W stops when its keyup is lost while Cmd is held', async ({ campus, page }
 
 test('Ctrl lowers the drone, also together with a movement key', async ({ campus, page }) => {
   await page.keyboard.press('f');
-  await page.evaluate(() => __game.set({ fly: [0, 200, 0] }));
+  await page.evaluate(() => __game.player.drone.position.set(0, 200, 0));
   await page.keyboard.down('Control');
   await page.keyboard.down('d');
   await campus.play(2);

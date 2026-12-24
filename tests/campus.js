@@ -33,7 +33,7 @@ export class Campus {
   }
 
   async placeAt({ x, z }) {
-    await this.page.evaluate((me) => __game.set({ me }), [x, z]);
+    await this.page.evaluate(([x, z]) => __game.player.placeAt(x, z), [x, z]);
   }
 
   landmark(i) {
@@ -44,7 +44,7 @@ export class Campus {
   }
 
   camera() {
-    return this.page.evaluate(() => __game.cam.position.toArray());
+    return this.page.evaluate(() => __game.camera.position.toArray());
   }
 
   player() {

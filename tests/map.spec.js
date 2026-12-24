@@ -38,16 +38,16 @@ test('a teleport point is activated on foot and can then be used from the map', 
 test('guidance waits for the route grid without stopping the page', async ({ campus, page }) => {
   await campus.enter({ quest: [3, 0] });
   const pathAtOnce = await page.evaluate(() => {
-    const { map, guide, nv, me } = __game;
-    guide.start(map.places.find((place) => place.lm && place.l.i === 5));
-    return nv.path(me.x, me.z);
+    const { map, guidance, nav, me } = __game;
+    guidance.start(map.places.find((place) => place.lm && place.l.i === 5));
+    return nav.path(me.x, me.z);
   });
   expect(pathAtOnce).toBeNull();
   await campus.play(0.1);
   await expect(page.locator('#n1')).not.toHaveText(/No walking route/);
   await expect(page.locator('#n2')).toHaveText('Public Teaching Building');
 
-  await page.waitForFunction(() => __game.nv.ready, null, { timeout: 60_000 });
+  await page.waitForFunction(() => __game.nav.ready, null, { timeout: 60_000 });
   await campus.play(0.5);
   await expect(page.locator('#n3')).toHaveText(/min on foot/);
 });
@@ -55,11 +55,11 @@ test('guidance waits for the route grid without stopping the page', async ({ cam
 test('every landmark can be reached on foot from the start', async ({ campus, page }) => {
   await campus.enter({ quest: [3, 0] });
   const unreachable = await page.evaluate(() => {
-    const { LM, nv, me } = __game;
-    nv.build();
+    const { LM, nav, me } = __game;
+    nav.build();
     return LM.filter((l) => {
-      nv.go(l);
-      return !nv.path(me.x, me.z);
+      nav.go(l);
+      return !nav.path(me.x, me.z);
     }).map((l) => l.en);
   });
   expect(unreachable).toEqual([]);

@@ -58,7 +58,7 @@ test('no settings button is covered, whatever the window width', async ({ campus
 
 test('dragging turns the view', async ({ campus, page }) => {
   await campus.enter();
-  const yaw = () => page.evaluate(() => __game.view().yaw);
+  const yaw = () => page.evaluate(() => __game.state.yaw);
   const before = await yaw();
   await page.mouse.move(640, 360);
   await page.mouse.move(700, 360);
@@ -79,7 +79,7 @@ test('switching to Chinese translates every label', async ({ campus, page }) => 
       })),
     );
   expect((await labels()).filter(({ key, text }) => key !== text)).toEqual([]);
-  await page.evaluate(() => __game.lang('zh'));
+  await page.evaluate(() => __game.setLanguage('zh'));
   expect((await labels()).filter(({ text }) => !/[\u4e00-\u9fff]/.test(text))).toEqual([]);
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
 });

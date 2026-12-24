@@ -5,7 +5,7 @@
 非官方项目，与南京大学无关。
 
 ## 修改代码
-编辑源代码模块，而不是 `app.js`。然后运行：
+编辑 `src/` 中的源代码模块，而不是 `app.js`。然后运行：
 
 ```
 npm install
@@ -28,10 +28,17 @@ npm test
 
 | 文件 | 内容 |
 | --- | --- |
-| `main.js` | 游戏循环、相机、控制、设置、拍照模式 |
+| `main.js` | 搭建校园、连接各模块、游戏循环 |
+| `state.js`、`storage.js` | 共享的游戏状态、存档 |
+| `player.js`、`collision.js` | 步行、骑行、无人机、导览和跟随相机；可以站立的位置 |
+| `input.js`、`shortcuts.js` | 移动按键、摇杆、拖动视角；每个快捷键的作用 |
+| `title.js`、`photo.js`、`settings.js` | 标题画面和角色选择、拍照模式、设置面板 |
+| `hud.js`、`minimap.js`、`guidance.js` | 地标标签和信息卡、小地图、路线指示 |
+| `picture.js`、`mirror.js` | 画质等级、后期处理、照片；湖面倒影 |
+| `environment.js`、`birds.js`、`sound.js` | 季节、天气和时间；鸟群；声音 |
 | `quests.js` | 三个任务、它们的人物和道具 |
-| `map.js`、`nav.js` | 校园地图、传送点、路线指引 |
-| `core.js`、`data.js` | 校园规划数据和共享函数 |
+| `map.js`、`nav.js` | 校园地图、传送点、路线计算 |
+| `landmarks.js`、`data.js`、`core.js`、`dom.js` | 地标、校园规划数据、共享函数、页面辅助函数 |
 | `terrain.js`、`buildings.js`、`places.js`、`nature.js`、`sky.js` | 世界 |
 | `people.js`、`student.js` | 学生、交通、动画 |
 | `i18n.js` | 中文和英文文本 |
@@ -49,7 +56,7 @@ Unofficial project, not affiliated with Nanjing University.
 
 ## Change the code
 
-Edit the source modules, not `app.js`. Then run:
+Edit the source modules in `src/`, not `app.js`. Then run:
 
 ```
 npm install
@@ -72,10 +79,17 @@ To run it locally, start a web server in this folder, for example `npx serve` or
 
 | File | Contents |
 | --- | --- |
-| `main.js` | Game loop, camera, controls, settings, photo mode |
+| `main.js` | Builds the campus, connects the modules, game loop |
+| `state.js`, `storage.js` | Shared game state, saved game |
+| `player.js`, `collision.js` | Walking, bike, drone, tour and the camera; where the player can stand |
+| `input.js`, `shortcuts.js` | Movement keys, joystick, dragging the view; what each shortcut does |
+| `title.js`, `photo.js`, `settings.js` | Title screen and character choice, photo mode, settings panel |
+| `hud.js`, `minimap.js`, `guidance.js` | Landmark labels and cards, minimap, route instructions |
+| `picture.js`, `mirror.js` | Quality levels, post-processing, photos; lake reflections |
+| `environment.js`, `birds.js`, `sound.js` | Season, weather and time; the flock; sound |
 | `quests.js` | The three quests, their people and props |
-| `map.js`, `nav.js` | Campus map, teleport points, route guidance |
-| `core.js`, `data.js` | Campus plan data and shared functions |
+| `map.js`, `nav.js` | Campus map, teleport points, route finding |
+| `landmarks.js`, `data.js`, `core.js`, `dom.js` | Landmarks, campus plan data, shared functions, page helpers |
 | `terrain.js`, `buildings.js`, `places.js`, `nature.js`, `sky.js` | The world |
 | `people.js`, `student.js` | Students, traffic, animation |
 | `i18n.js` | Chinese and English text |

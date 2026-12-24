@@ -1,8 +1,8 @@
-// Bundles main.js and its modules into app.js, then writes its size into index.html for the loading percentage.
+// Bundles src/main.js and its modules into app.js, then writes its size into index.html for the loading percentage.
 import { build } from 'esbuild';
 import { readFileSync, statSync, writeFileSync } from 'node:fs';
 await build({
-  entryPoints: ['main.js'],
+  entryPoints: ['src/main.js'],
   bundle: true,
   minify: true,
   format: 'esm',

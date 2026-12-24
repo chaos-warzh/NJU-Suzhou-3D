@@ -2,7 +2,7 @@
 app.js
 package-lock.json
 # traced plan data, one building per line
-data.js
+src/data.js
 # hand-packed page, formatted when its styles move out
 index.html
 *.md

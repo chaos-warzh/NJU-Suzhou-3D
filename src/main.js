@@ -407,7 +407,8 @@ async function main() {
 
   function frame(now) {
     requestAnimationFrame(frame);
-    const elapsed = (now - lastFrame) / 1000;
+    // the first frame after restartClock can carry an older time; time must not run backwards
+    const elapsed = Math.max(0, now - lastFrame) / 1000;
     lastFrame = now;
     if (document.hidden || map.isOpen) return;
     tick(Math.min(elapsed, LONGEST_STEP));

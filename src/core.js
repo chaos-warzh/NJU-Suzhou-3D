@@ -35,6 +35,10 @@ export const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v),
     v = clamp((v - a) / (b - a));
     return v * v * (3 - 2 * v);
   };
+/** The same angle between -180 and 180 degrees, in radians. */
+export const wrapAngle = (a) => ((((a + Math.PI) % 6.2832) + 6.2832) % 6.2832) - Math.PI;
+/** Share of the remaining distance to cover in dt seconds; the same movement at every frame rate. */
+export const damping = (rate, dt) => 1 - Math.exp(-dt * rate);
 export function rng(s) {
   return () => {
     s |= 0;

@@ -139,6 +139,9 @@ export const tr = (k, ...a) => {
   for (const v of a) s = s.replace('{}', v);
   return s;
 };
+/** A place has a Chinese and an English name; the interface shows its own language first. */
+export const mainName = (place) => (L == 'zh' ? place.zh : place.en);
+export const otherName = (place) => (L == 'zh' ? place.en : place.zh);
 export const SMALL = {
   en: null,
   zh: '建筑轮廓、道路与水系依据学校<a href="https://zcc.nju.edu.cn/DFS//file/2024/09/20/202409201037042506uv3mq.pdf">2024 年校园平面图</a>描绘；建筑形体与材料参考公开照片和效果图，高度、细部、种植与人物为近似表现。学生模型改编自 <a href="https://github.com/wang-jiahao/gulou">wang-jiahao/gulou</a>（MIT，MakeHuman 基础模型为 CC0）；表面贴图来自 Poly Haven（CC0）。本项目为非官方作品，与南京大学无隶属关系。',
